@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "./animations.css";
+
+@theme {
+  --color-cream: #faf5ee;
+  --color-beige: #ecdfd3;
+  --color-latte: #d9bfa6;
+  --color-coffee: #6f4a30;
+  --color-roast: #3d2819;
+  --color-chocolate: #26180f;
+  --color-accent: #c68642;
+  --color-accent-dark: #9a5f25;
+  --color-sage: #55765b;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --shadow-card: 0 8px 24px -12px rgb(61 40 25 / .25);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-cream text-chocolate font-sans antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+}
+
+@media print {
+  body * { visibility: hidden; }
+  .print-area, dialog:has(.print-area) { visibility: visible; }
+  dialog:has(.print-area) { position: static; max-height: none; box-shadow: none; }
+  dialog::backdrop { background: transparent; }
+  .no-print { display: none !important; }
+}

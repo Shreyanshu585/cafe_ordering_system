@@ -1,0 +1,104 @@
+/* Plain CSS animations. Everything here is switched off for reduced-motion users. */
+
+/* ---------- rotating 3D cup ---------- */
+.cup-stage { --r: 78px; --h: 150px; --spin: 14s; position: relative; width: 320px; height: 340px; perspective: 900px; }
+.cup-tilt { position: absolute; left: 50%; top: 54%; width: 0; height: 0; transform-style: preserve-3d;
+  transform: rotateX(calc(-20deg + var(--ty, 0deg))) rotateY(var(--tx, 0deg)); transition: transform .25s ease-out; }
+.cup-spin, .cup-orbit { position: absolute; transform-style: preserve-3d; animation: spin-y var(--spin) linear infinite; }
+.cup-face { position: absolute; left: calc(var(--w) / -2); top: calc(var(--h) / -2); width: var(--w); height: var(--h);
+  backface-visibility: hidden; animation: shade var(--spin) linear infinite;
+  background: linear-gradient(#fffaf3 0 38%, #c68642 38% 41%, #3d2819 41% 66%, #c68642 66% 69%, #fffaf3 69%); }
+.cup-disc { position: absolute; left: calc(var(--r) * -1); top: calc(var(--r) * -1); width: calc(var(--r) * 2); height: calc(var(--r) * 2); border-radius: 50%; }
+.cup-top { transform: translateY(calc(var(--h) / -2)) rotateX(90deg);
+  background: radial-gradient(circle at 50% 50%, #f3dcc0 0 7%, #b97b45 8% 17%, #e8c9a3 18% 23%, #8a5530 24% 60%, #5a341c 82%, #fffaf3 84%); }
+.cup-bottom { transform: translateY(calc(var(--h) / 2)) rotateX(90deg); background: #d9bfa6; }
+.cup-saucer { --r: 128px; transform: translateY(80px) rotateX(90deg); box-shadow: 0 0 40px rgb(0 0 0 / .45);
+  background: radial-gradient(circle, #d9bfa6 0 58%, #fffaf3 60% 90%, #c68642 92% 95%, #fffaf3 96%); }
+.cup-handle { position: absolute; left: calc(var(--r) - 4px); top: -45px; width: 46px; height: 84px; box-sizing: border-box;
+  border: 15px solid #f1e4d4; border-left: 0; border-radius: 0 48px 48px 0; }
+.cup-emblem { position: absolute; left: -17px; top: -9px; transform: translateZ(calc(var(--r) + 1.5px)); width: 34px; height: 34px; backface-visibility: hidden; }
+.cup-orbit { animation-duration: 9s; animation-direction: reverse; }
+.cup-orbit > span { position: absolute; transform-style: preserve-3d; transform: rotateY(var(--a)) translateZ(150px) translateY(var(--y)); }
+/* Beans turn against the orbit so they always face the viewer. */
+.cup-orbit .bean { animation: unspin 9s linear infinite; }
+
+.bean { display: block; width: 18px; height: 25px; margin: -12px 0 0 -9px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #a9713f, #4a2a14 70%); position: relative; box-shadow: 0 4px 10px rgb(0 0 0 / .3); }
+.bean::after { content: ""; position: absolute; left: 7px; top: 3px; width: 4px; height: 19px; border-left: 2px solid #26180f; border-radius: 50%; }
+
+.steam { position: absolute; left: 50%; top: 6px; width: 140px; height: 120px; margin-left: -70px; pointer-events: none; }
+.steam path { fill: none; stroke: #fff3e2; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 40 90; opacity: 0; animation: steam 3.2s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: -1.1s; }
+.steam path:nth-child(3) { animation-delay: -2.1s; }
+
+/* ---------- background and text ---------- */
+.aurora { background: linear-gradient(120deg, #26180f, #3d2819, #6f4a30, #3d2819, #26180f); background-size: 300% 300%; animation: pan 16s ease infinite; }
+.float-bean { position: absolute; opacity: .35; animation: float 7s ease-in-out infinite; pointer-events: none; }
+.shine-text { background: linear-gradient(90deg, #d99a52, #fff0da, #d99a52); background-size: 200% auto; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 4s linear infinite; }
+.rise { animation: rise .8s cubic-bezier(.2,.8,.2,1) backwards; animation-delay: var(--d, 0s); }
+.marquee { overflow: hidden; white-space: nowrap; }
+.marquee > div { display: inline-flex; animation: marquee 28s linear infinite; }
+.marquee:hover > div { animation-play-state: paused; }
+
+/* ---------- interaction ---------- */
+.page-enter { animation: page .45s ease backwards; }
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+.reveal.in { opacity: 1; transform: none; }
+.tilt { transform: perspective(800px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0)); transition: transform .18s ease-out, box-shadow .3s; }
+.tilt:hover { --lift: -6px; box-shadow: 0 24px 40px -18px rgb(61 40 25 / .45); }
+.btn-shine { position: relative; overflow: hidden; isolation: isolate; }
+.btn-shine::after { content: ""; position: absolute; inset: 0 auto 0 -60%; width: 40%; transform: skewX(-20deg); background: rgb(255 255 255 / .35); transition: left .55s ease; z-index: -1; }
+.btn-shine:hover:not(:disabled)::after { left: 130%; }
+.pop { animation: pop .45s cubic-bezier(.2,1.6,.4,1); }
+.skeleton { background: linear-gradient(100deg, #ecdfd3 35%, #faf5ee 50%, #ecdfd3 65%); background-size: 250% 100%; animation: shimmer 1.3s linear infinite; }
+
+/* ---------- brewing loader and order scene ---------- */
+.brew { position: relative; width: 120px; height: 120px; }
+.brew-cup { position: absolute; left: 22px; bottom: 14px; width: 66px; height: 58px; border: 4px solid #3d2819; border-top-width: 2px; border-radius: 4px 4px 28px 28px; overflow: hidden; background: #fffaf3; }
+.brew-liquid { position: absolute; left: -50%; width: 200%; height: 200%; top: 100%; border-radius: 42%; background: #8a5530; animation: wave 3s linear infinite, fill 2.6s ease-in-out infinite; }
+.brew-handle { position: absolute; left: 86px; bottom: 30px; width: 18px; height: 26px; border: 4px solid #3d2819; border-left: 0; border-radius: 0 16px 16px 0; }
+.brew-plate { position: absolute; left: 10px; bottom: 6px; width: 94px; height: 6px; border-radius: 9px; background: #c68642; }
+.brew-pour { position: absolute; left: 52px; top: 0; width: 6px; height: 52px; border-radius: 4px; background: linear-gradient(#5a341c, #8a5530); transform-origin: top; animation: pour 2.6s ease-in-out infinite; }
+.brew-steam { position: absolute; left: 32px; top: 6px; width: 50px; height: 36px; }
+.brew-steam path { fill: none; stroke: #c68642; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 16 30; animation: steam 2.4s ease-in-out infinite; }
+.brew-steam path:nth-child(2) { animation-delay: -.8s; }
+.wiggle { animation: wiggle 1.2s ease-in-out infinite; transform-origin: top center; }
+
+.confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 40; }
+.confetti i { position: absolute; top: -20px; width: 9px; height: 14px; border-radius: 2px; animation: confetti 2.8s ease-in var(--d) forwards; }
+.fly-dot { position: fixed; z-index: 60; width: 18px; height: 25px; pointer-events: none; }
+
+@keyframes spin-y { to { transform: rotateY(360deg); } }
+@keyframes unspin { from { transform: rotateY(calc(var(--a) * -1)); } to { transform: rotateY(calc(360deg - var(--a))); } }
+@keyframes shade {
+  0% { filter: brightness(1.029); }
+  12.5% { filter: brightness(0.849); }
+  25% { filter: brightness(0.639); }
+  37.5% { filter: brightness(0.524); }
+  50% { filter: brightness(0.571); }
+  62.5% { filter: brightness(0.751); }
+  75% { filter: brightness(0.961); }
+  87.5% { filter: brightness(1.076); }
+  100% { filter: brightness(1.029); }
+}
+@keyframes steam { 0% { opacity: 0; stroke-dashoffset: 60; transform: translateY(14px); } 45% { opacity: .75; } 100% { opacity: 0; stroke-dashoffset: -70; transform: translateY(-18px); } }
+@keyframes pan { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes float { 0%, 100% { transform: translateY(0) rotate(var(--rot)); } 50% { transform: translateY(-26px) rotate(calc(var(--rot) + 45deg)); } }
+@keyframes shimmer { to { background-position: -200% center; } }
+@keyframes rise { from { opacity: 0; transform: translateY(30px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes page { from { opacity: 0; transform: translateY(14px); } }
+@keyframes pop { 40% { transform: scale(1.45); } }
+@keyframes wave { to { transform: rotate(360deg); } }
+@keyframes fill { 0% { top: 100%; } 70%, 85% { top: 22%; } 100% { top: 100%; } }
+@keyframes pour { 0% { transform: scaleY(0); } 12%, 68% { transform: scaleY(1); } 80%, 100% { transform: scaleY(0); } }
+@keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(14deg); } 75% { transform: rotate(-14deg); } }
+@keyframes confetti { to { transform: translateY(105vh) rotate(720deg); opacity: .2; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+  .steam path { opacity: .6; }
+  .brew-liquid { top: 35%; }
+  .confetti { display: none; }
+}
